@@ -3,7 +3,7 @@ import re
 from difflib import SequenceMatcher
 from googleapiclient.discovery import build
 
-def universal_clean_title(title):
+def cleanTitles(title):
     """Clean titles for better matching - works with any playlist"""
     # Remove common video tags and descriptors
     tags_to_remove = [
@@ -49,8 +49,8 @@ def extract_possible_numbers(text):
 
 def calculate_similarity_score(playlist_title, filename):
     """Calculate how similar playlist title and filename are"""
-    clean_playlist = universal_clean_title(playlist_title)
-    clean_filename = universal_clean_title(filename)
+    clean_playlist = cleanTitles(playlist_title)
+    clean_filename = cleanTitles(filename)
     
     # Strategy 1: Direct string similarity
     similarity = SequenceMatcher(None, clean_playlist, clean_filename).ratio()
@@ -90,10 +90,9 @@ def calculate_similarity_score(playlist_title, filename):
         'substring_match': substring_match
     }
 
-def universal_playlist_renamer(folder_path, playlist_videos):
-    """Universal renamer that works with any playlist"""
-    print("🌍 UNIVERSAL PLAYLIST RENAMER")
-    print("This works with any playlist, not just specific patterns")
+def renamePlaylist(folder_path, playlist_videos):
+   
+   
     
     files = os.listdir(folder_path)
     print(f"📁 Found {len(files)} local files")
@@ -249,21 +248,17 @@ def get_playlist_videos(api_key, playlist_url):
 
 # MAIN EXECUTION
 if __name__ == "__main__":
-    YOUR_API_KEY = "AIzaSyC9nxrLP6f1dM_DbPYw_1WcW_Sboy2Zra0"  # Replace with your actual API key
-    PLAYLIST_URL = "https://youtube.com/playlist?list=PLlxmoA0rQ-Lw6tAs2fGFuXGP13-dWdKsB&si=hYJNU0XsmXCyGoQ9"
-    DOWNLOAD_FOLDER = r"c:\Users\JONAS\Desktop\calic\Flutter"  # Use raw string for Windows paths
-    # For Mac/Linux: "/path/to/your/downloaded/videos"
-    # === END CONFIGURATION ===
-    
-    print("🌍 UNIVERSAL YOUTUBE PLAYLIST RENAMER")
-    print("Works with any playlist - coding tutorials, music, vlogs, etc.")
+    YOUR_API_KEY = "AIzaSyC9nxrLP6f1dM_DbPYw_1WcW_Sboy2Zra0"  # Replace with your actual API key if u hv one
+    PLAYLIST_URL = "youtube.com/playlist?list=PLgCYzUzKIBE9Pi7OEuT9hBBJR1srZ2v5c"  # Example playlist URL, replace with desired playlist
+    DOWNLOAD_FOLDER = r"path to the downloaded playlist videos"  
+   
     
     playlist_videos = get_playlist_videos(YOUR_API_KEY, PLAYLIST_URL)
     print(f"Found {len(playlist_videos)} videos in playlist")
     
-    # Show first few titles to give user context
+    #  first few titles to give user context
     print("\nFirst 3 playlist titles:")
     for i, title in enumerate(playlist_videos[:3]):
         print(f"  {i+1}. {title}")
     
-    universal_playlist_renamer(DOWNLOAD_FOLDER, playlist_videos)
+    renamePlaylist(DOWNLOAD_FOLDER, playlist_videos)
