@@ -248,7 +248,7 @@ def get_playlist_videos(api_key, playlist_url):
 
 # MAIN EXECUTION
 if __name__ == "__main__":
-    YOUR_API_KEY = "AIzaSyC9nxrLP6f1dM_DbPYw_1WcW_Sboy2Zra0"  # Replace with your actual API key if u hv one
+    YOUR_API_KEY = "v3 ApiKey goes here"  # Replace with your actual API key if u hv one
     PLAYLIST_URL = "youtube.com/playlist?list=PLgCYzUzKIBE9Pi7OEuT9hBBJR1srZ2v5c"  # Example playlist URL, replace with desired playlist
     DOWNLOAD_FOLDER = r"path to the downloaded playlist videos"  
    
